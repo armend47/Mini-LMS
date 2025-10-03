@@ -1,0 +1,76 @@
+{
+  "students": [
+    {
+      "name": "Amar Ademi1",
+      "email": "amarademi@gmail.com",
+      "program": "Software Engineering",
+      "status": "Active",
+      "tags": [
+        "Scholarship"
+      ],
+      "id": "1"
+    },
+    {
+      "id": "3c14",
+      "name": "Armend Sejfullahi",
+      "email": "armendsejfullov198@gmail.com",
+      "program": "Computer Science",
+      "status": "Active",
+      "tags": [
+        "Full-time",
+        "Scholarship"
+      ]
+    },
+    {
+      "id": "d0a8",
+      "name": "Amel Sejfullahi",
+      "email": "amelsejfullahi@gmail.com",
+      "program": "Information Technology",
+      "status": "Active",
+      "tags": [
+        "Full-time",
+        "Transfer"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "title": "Web Development 101",
+      "category": "Web",
+      "instructor": "Dr. Turing",
+      "credits": 6
+    },
+    {
+      "id": "130a",
+      "title": "Programming in Python",
+      "category": "Backend",
+      "instructor": "Besnik  Selimii",
+      "credits": 6
+    },
+    {
+      "id": "5033",
+      "title": "React",
+      "category": "Frontend",
+      "instructor": "Besnik  Selimii",
+      "credits": 3,
+      "description": "FrontEnd programming language"
+    }
+  ],
+  "enrollments": [
+    {
+      "id": "1",
+      "studentId": 1,
+      "courseId": 1,
+      "enrolledAt": "2025-09-01",
+      "progress": 35,
+      "status": "Enrolled"
+    }
+  ],
+  "me": {
+    "id": 1,
+    "email": "admin@example.com",
+    "name": "Armend Sejfullahi",
+    "avatar": ""
+  }
+}
