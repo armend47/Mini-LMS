@@ -31,26 +31,27 @@ function StudentsPage() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id) => {
+  const handleDelete = async (id) => {
     console.log('Delete button clicked for ID:', id);
-    Modal.confirm({
-      title: 'Are you sure you want to delete this student?',
-      content: 'This action cannot be undone.',
-      okText: 'Yes, Delete',
-      okType: 'danger',
-      cancelText: 'Cancel',
-      onOk: async () => {
-        console.log('Delete confirmed for ID:', id);
-        try {
-          const result = await dispatch(deleteStudent(id)).unwrap();
-          console.log('Delete successful:', result);
-          message.success('Student deleted successfully!');
-        } catch (error) {
-          console.error('Delete failed:', error);
-          message.error('Failed to delete student. Please try again.');
-        }
-      },
-    });
+    
+    // Simple browser confirm first
+    const confirmDelete = window.confirm(`Are you sure you want to delete this student?\n\nThis action cannot be undone.`);
+    
+    if (!confirmDelete) {
+      console.log('Delete cancelled by user');
+      return;
+    }
+    
+    console.log('Delete confirmed for ID:', id);
+    
+    try {
+      const result = await dispatch(deleteStudent(id)).unwrap();
+      console.log('Delete successful:', result);
+      message.success('Student deleted successfully!');
+    } catch (error) {
+      console.error('Delete failed:', error);
+      message.error('Failed to delete student: ' + error.message);
+    }
   };
 
   const handleModalClose = () => {
@@ -126,11 +127,7 @@ function StudentsPage() {
             type="link"
             danger
             icon={<DeleteOutlined />}
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleDelete(record.id);
-            }}
+            onClick={() => handleDelete(record.id)}
           >
             Delete
           </Button>
