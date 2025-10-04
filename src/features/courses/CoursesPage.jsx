@@ -31,22 +31,24 @@ function CoursesPage() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id) => {
-    Modal.confirm({
-      title: 'Are you sure you want to delete this course?',
-      content: 'This action cannot be undone.',
-      okText: 'Yes, Delete',
-      okType: 'danger',
-      cancelText: 'Cancel',
-      onOk: async () => {
-        try {
-          await dispatch(deleteCourse(id)).unwrap();
-          message.success('Course deleted successfully!');
-        } catch (error) {
-          message.error('Failed to delete course. Please try again.');
-        }
-      },
-    });
+  const handleDelete = async (id) => {
+    // Simple browser confirm first
+    const confirmDelete = window.confirm(`Are you sure you want to delete this course?\n\nThis action cannot be undone.`);
+
+    if (!confirmDelete) {
+      console.log('Delete cancelled by user');
+      return;
+    }
+
+    console.log('Delete confirmed for ID:', id);
+
+    try {
+      const result = await dispatch(deleteCourse(id)).unwrap();
+      console.log('Delete successful:', result);
+      message.success('Course deleted successfully!');
+    } catch (error) {
+      message.error('Failed to delete course. Please try again.');
+    }
   };
 
   const handleModalClose = () => {

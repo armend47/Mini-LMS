@@ -37,22 +37,26 @@ function EnrollmentsPage() {
     setIsModalOpen(true);
   };
 
-  const handleDelete = (id) => {
-    Modal.confirm({
-      title: 'Are you sure you want to delete this enrollment?',
-      content: 'This action cannot be undone.',
-      okText: 'Yes, Delete',
-      okType: 'danger',
-      cancelText: 'Cancel',
-      onOk: async () => {
-        try {
-          await dispatch(deleteEnrollment(id)).unwrap();
-          message.success('Enrollment deleted successfully!');
-        } catch (error) {
-          message.error('Failed to delete enrollment. Please try again.');
-        }
-      },
-    });
+  const handleDelete = async (id) => {
+    console.log('Delete button clicked for ID:', id);
+    
+    // Simple browser confirm first
+    const confirmDelete = window.confirm(`Are you sure you want to delete this enrollment?\n\nThis action cannot be undone.`);
+
+    if (!confirmDelete) {
+      console.log('Delete cancelled by user');
+      return;
+    }
+
+    console.log('Delete confirmed for ID:', id);
+
+    try {
+      const result = await dispatch(deleteEnrollment(id)).unwrap();
+      console.log('Delete successful:', result);
+      message.success('Enrollment deleted successfully!');
+    } catch (error) {
+      message.error('Failed to delete enrollment. Please try again.');
+    }
   };
 
   const handleModalClose = () => {
