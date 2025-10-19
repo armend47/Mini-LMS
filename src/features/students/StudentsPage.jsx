@@ -137,7 +137,8 @@ function StudentsPage() {
   ];
 
   return (
-    <div style={{ padding: 24, backgroundColor: 'white', minHeight: '100vh' }}>
+    <div 
+    style={{ padding: 24, backgroundColor: 'white', minHeight: '100vh' }}>
       <div style={{ marginBottom: 16, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <h1>Students Management</h1>
         <Button
@@ -179,4 +180,4 @@ function StudentsPage() {
   );
 }
 
-export default StudentsPage;
+export default StudentsPage; 

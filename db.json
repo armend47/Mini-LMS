@@ -1,14 +1,45 @@
 {
   "students": [
     {
-      "id": "d0a8",
-      "name": "Amel Sejfullahi",
-      "email": "amelsejfullahi@gmail.com",
-      "program": "Information Technology",
+      "id": "663a",
+      "name": "Amel ",
+      "email": "armendsejfullov198@gmail.com",
+      "program": "Web Development",
       "status": "Active",
       "tags": [
         "Full-time",
-        "Transfer"
+        "International"
+      ]
+    },
+    {
+      "id": "406d",
+      "name": "Zaim",
+      "email": "armendsejfullov198@gmail.com",
+      "program": "Cybersecurity",
+      "status": "Active",
+      "tags": [
+        "International",
+        "Part-time"
+      ]
+    },
+    {
+      "id": "d0a8",
+      "name": "Amar",
+      "email": "amelsejfullov53@gmail.com",
+      "program": "Data Science",
+      "status": "Active",
+      "tags": [
+        "Part-time"
+      ]
+    },
+    {
+      "id": "fa7e",
+      "name": "Endrit",
+      "email": "endrit@gmail.com",
+      "program": "Cybersecurity",
+      "status": "Active",
+      "tags": [
+        "Part-time"
       ]
     }
   ],
@@ -21,14 +52,48 @@
       "id": "1"
     },
     {
-      "id": "130a",
+      "id": "946d",
       "title": "Programming in Python",
       "category": "Backend",
-      "instructor": "Besnik  Selimii",
-      "credits": 6
+      "instructor": "Xhevat",
+      "credits": 6,
+      "description": "..."
+    },
+    {
+      "id": "0821",
+      "title": "Programming in .Net",
+      "category": "Backend",
+      "instructor": "Aleksander",
+      "credits": 3,
+      "description": ".."
     }
   ],
-  "enrollments": [],
+  "enrollments": [
+    {
+      "id": "b62a",
+      "studentId": "d0a8",
+      "courseId": "0821",
+      "enrolledAt": "2025-10-06",
+      "progress": 0,
+      "status": "Enrolled"
+    },
+    {
+      "id": "a35e",
+      "studentId": null,
+      "courseId": "0821",
+      "enrolledAt": "2025-10-06",
+      "progress": 50,
+      "status": "Enrolled"
+    },
+    {
+      "id": "ce6e",
+      "studentId": "d0a8",
+      "courseId": "946d",
+      "enrolledAt": "2025-10-06",
+      "progress": 0,
+      "status": "Enrolled"
+    }
+  ],
   "me": {
     "id": 1,
     "email": "admin@example.com",
