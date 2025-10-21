@@ -1,14 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit';
-import authSlice from '../features/auth/authSlice';
-import studentsSlice from '../features/students/studentsSlice';
-import coursesSlice from '../features/courses/coursesSlice';
-import enrollmentsSlice from '../features/enrollments/enrollmentsSlice';
+import authReducer from '../features/auth/authSlice';
+import studentsReducer from '../features/students/studentsSlice';
+import coursesReducer from '../features/courses/coursesSlice';
+import enrollmentsReducer from '../features/enrollments/enrollmentsSlice';
 
-export const store = configureStore({
+const store = configureStore({
   reducer: {
-    auth: authSlice,
-    students: studentsSlice,
-    courses: coursesSlice,
-    enrollments: enrollmentsSlice,
+    auth: authReducer,
+    students: studentsReducer,
+    courses: coursesReducer,
+    enrollments: enrollmentsReducer,
   },
 });
+
+export default store;

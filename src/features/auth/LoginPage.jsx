@@ -1,8 +1,8 @@
-import { Form, Input, Button, Card, Typography } from 'antd';
+import { Form, Input, Button, Card, Typography, message } from 'antd';
 import { UserOutlined, LockOutlined } from '@ant-design/icons';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
-import { login } from './authSlice';
+import { loginUser } from './authSlice';
 
 const { Title } = Typography;
 
@@ -10,9 +10,14 @@ function LoginPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const onFinish = (values) => {
-    dispatch(login(values));
-    navigate('/students');
+  const onFinish = async (values) => {
+    try {
+      await dispatch(loginUser(values)).unwrap();
+      message.success('Login successful');
+      navigate('/students');
+    } catch (err) {
+      message.error(err || 'Login failed');
+    }
   };
 
   return (

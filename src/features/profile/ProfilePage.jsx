@@ -14,7 +14,7 @@ import {
   Col 
 } from 'antd';
 import { UserOutlined, EditOutlined, SaveOutlined, CloseOutlined } from '@ant-design/icons';
-import { login } from '../auth/authSlice';
+import { setAuth } from '../auth/authSlice';
 
 const { Title, Text } = Typography;
 
@@ -71,10 +71,11 @@ function ProfilePage() {
 
       const updatedUser = await response.json();
 
-      // Update Redux state
-      dispatch(login({
+      // Update Redux state using setAuth and preserve token from localStorage
+      const token = localStorage.getItem('token') || 'fake-jwt-token';
+      dispatch(setAuth({
+        token,
         user: updatedUser,
-        token: 'fake-jwt-token', // Keep existing token
       }));
 
       message.success('Profile updated successfully!');
